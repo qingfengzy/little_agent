@@ -1,0 +1,67 @@
+spring:
+  application:
+    name: littleAgent
+  profiles:
+    default: local
+  servlet:
+    multipart:
+      max-file-size: ${APP_MULTIPART_MAX_FILE_SIZE:20MB}
+      max-request-size: ${APP_MULTIPART_MAX_REQUEST_SIZE:100MB}
+  datasource:
+    url: ${APP_DATASOURCE_URL:}
+    username: ${APP_DATASOURCE_USERNAME:}
+    password: ${APP_DATASOURCE_PASSWORD:}
+    driver-class-name: ${APP_DATASOURCE_DRIVER_CLASS_NAME:}
+
+app:
+  llm:
+    api-key: ${DASHSCOPE_API_KEY:}
+
+langchain4j:
+  open-ai:
+    chat-model:
+      api-key: ${app.llm.api-key}
+      base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+      model-name: deepseek-v4.1-flash-1017
+      log-requests: true
+      log-responses: true
+      temperature: 0.5
+      timeout: PT60S
+
+wecom:
+  bot:
+    bot-id: ${WECOM_BOT_ID}
+    secret: ${WECOM_BOT_SECRET}
+    enabled: true
+  attachment:
+    storage-path: ${WECOM_ATTACHMENT_STORAGE_PATH:.agent-attachments}
+    max-files: ${WECOM_ATTACHMENT_MAX_FILES:10}
+    max-extracted-chars-per-file: ${WECOM_ATTACHMENT_MAX_EXTRACTED_CHARS_PER_FILE:4000}
+    max-total-extracted-chars: ${WECOM_ATTACHMENT_MAX_TOTAL_EXTRACTED_CHARS:12000}
+  business:
+    order-query:
+      enabled: ${WECOM_ORDER_QUERY_ENABLED:false}
+      table-name: ${WECOM_ORDER_TABLE_NAME:orders}
+      date-column: ${WECOM_ORDER_DATE_COLUMN:bill_date}
+      detail-limit: ${WECOM_ORDER_DETAIL_LIMIT:10}
+  mail:
+    enabled: ${WECOM_MAIL_ENABLED:true}
+    host: ${WECOM_MAIL_HOST:smtp.exmail.qq.com}
+    port: ${WECOM_MAIL_PORT:587}
+    username: ${WECOM_MAIL_USERNAME:}
+    password: ${WECOM_MAIL_PASSWORD:}
+    from: ${WECOM_MAIL_FROM:${WECOM_MAIL_USERNAME:}}
+    default-subject: ${WECOM_MAIL_DEFAULT_SUBJECT:来自企业微信 AI 的邮件}
+    properties:
+      mail.smtp.auth: ${WECOM_MAIL_SMTP_AUTH:true}
+      mail.smtp.starttls.enable: ${WECOM_MAIL_STARTTLS_ENABLE:true}
+      mail.smtp.starttls.required: ${WECOM_MAIL_STARTTLS_REQUIRED:}
+      mail.smtp.ssl.enable: ${WECOM_MAIL_SSL_ENABLE:false}
+      mail.smtp.socketFactory.class: ${WECOM_MAIL_SOCKET_FACTORY_CLASS:}
+      mail.smtp.connectiontimeout: ${WECOM_MAIL_CONNECTION_TIMEOUT:15000}
+      mail.smtp.timeout: ${WECOM_MAIL_TIMEOUT:15000}
+      mail.smtp.writetimeout: ${WECOM_MAIL_WRITE_TIMEOUT:15000}
+
+agent:
+  base-url: http://localhost:8081
+  chat-path: /agent/chat
